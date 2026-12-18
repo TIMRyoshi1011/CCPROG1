@@ -13,8 +13,8 @@ Description: This program generates Energon Cubes weekly by setting the producti
 by producing Energon Cubes and then gaining Energon on the next days by using the produced Energon Cubes. The program
 shall continue for 10 weeks and its goal is to have 1000000 Energon by the end. 
 Programmed by: Marcus Timothy V. Ramos, S25A
-Last modified: Nov. 24, 2024; 9:40PM
-Version: 4.2
+Last modified: Nov. 30, 2024; 8:50PM
+Version: 4.3 (No More Updates)
 Acknowledgements: 
     1. The <conio.h> library: for the getch() function.
     2. Use of the getch() function: https://www.geeksforgeeks.org/difference-getchar-getch-getc-getche/
@@ -591,86 +591,88 @@ int main() {
 
     for (weekNo = weekNoEdit; weekNo <= 10; weekNo++) { // loops until number of week reaches 10 to keep the program running until week 10
 
-        displayDayOne(&weekNo, &dayNo, &energonStacks, &energonStorage, &randomEnergon, &energonCost, &recycledStacks); //displays the information for day one first
-        weeklyStackProduction(&energonStorage, &energonCost, &weeklyEnergonStacks, &totalCost); //displays the entry to produce stack
-        weeklyConfirmation(&energonStorage, &energonCost, &weeklyEnergonStacks, &totalCost); //will only execute for confirming the stack entered
-        
-        if (energonStorage > 0) { // must execute only if energon storage is more than 0
-
-            if(weeklyEnergonStacks == 0 && weekNo <= 9) { 
-                system("cls"); //clears the console if the user inputs 0 on day 1 (must only clear until week 9)
-            } else //continues if the user did not input 0
-                printf("---------------------------------------------------------------------------\n\n");
-        }
-        
-        energonStorage -= totalCost; //updates the available energon by subtracting the total cost of production per week
-        randomTrend = generateRandomTrend(randomTrend); //stores the value of the randomly generated number from 1 to 3
-
-        if ((trendDisplayDecision == 'y' || trendDisplayDecision == 'Y') && weeklyEnergonStacks > 0) { //executes if the user inputs y from dev mode (only if the user did not input 0 on day 1)
-            printf("The Trend for this week is: ");
-
-            if (randomTrend == 1)
-                printf("Scrap Trend\n\n");
-
-            else if (randomTrend == 2)
-                printf("Nominal Trend\n\n");
-
-            else
-                printf("Primus Trend\n\n");
-
-            printf("---------------------------------------------------------------------------\n\n");
-        }
-        
-        while (dayNo < 7 && weeklyEnergonStacks > 0) { //loops to execute codes for days 2-7 (only if the user did not input 0 on day 1)
-            dayNo++; //updates the number of day
-            firstDisplay(&weekNo, &dayNo, &energonStorage, &weeklyEnergonStacks); //displays the information for days 2-7
-
-            switch (randomTrend) {
-                case 1:
-                    scrapTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 1
-                    break;
-                
-                case 2:
-                    nominalTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 2
-                    break;
-
-                case 3:
-                    primusTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 3
-            }
-            newEnergon = (randomSwindle * 10) * sellStacks; //stores the value of energon gained after selling stacks
-            printf("You earned %d Energon. \n\n", newEnergon);
-
-            printf("---------------------------------------------------------------------------\n\n");
-
-            weeklyEnergonStacks -= sellStacks; //updates the value of available stacks from the stacks sold
-            energonStorage += newEnergon; //updates the value of stored energon by adding the value of energon gained after selling stacks
-
-            if(sellStacks == 0) //executes if the user inputs 0 on days 2-7
-                zeroCounter++; //updates the value of zeroCounter by 1
-
-            if(zeroCounter == 3 && dayNo < 7) { //executes if zero is inputted three times on days 2-6 (must not execute on day 7)
-                zeroCounter++; //ensures that zeroCounter does not stay at 3 by adding another one
-                zeroThreeTimes(&dayNo);
-            }
-        }
-
-        zeroCounter = 0; //resets the counter to 0
-
-        if (weeklyEnergonStacks > 0) //must only execute if there are stacks left after day 7
-            recycledStacks += weeklyEnergonStacks; //updates the number of recycled stacks from the weekly energon stacks
-
-        bonusFeatureConfirmation(&recycledStacks, &dayNo, &sellStacks, &energonStorage, &weekNo);
-
         if(energonStorage < 800) { //will only execute if the available energon is less than 800
+            firstDisplay(&weekNo, &dayNo, &energonStorage, &energonStacks); //prints the first display
             weekNo = 10; //updates the number of week to stop the loop
             printf("\n");
             printf("---------------------------------------------------------------------------\n\n");
             printf("Available Energon is now insufficient with a total of %d Energon, no more Energon Cubes can be produced. \n", energonStorage);
-            return 0; //ends the program entirely
         }  
+
+        else {
+            displayDayOne(&weekNo, &dayNo, &energonStacks, &energonStorage, &randomEnergon, &energonCost, &recycledStacks); //displays the information for day one first
+            weeklyStackProduction(&energonStorage, &energonCost, &weeklyEnergonStacks, &totalCost); //displays the entry to produce stack
+            weeklyConfirmation(&energonStorage, &energonCost, &weeklyEnergonStacks, &totalCost); //will only execute for confirming the stack entered
+        
+            if (energonStorage > 0) { // must execute only if energon storage is more than 0
+
+                if(weeklyEnergonStacks == 0 && weekNo <= 9) { 
+                    system("cls"); //clears the console if the user inputs 0 on day 1 (must only clear until week 9)
+                } else //continues if the user did not input 0
+                    printf("---------------------------------------------------------------------------\n\n");
+            }
+            
+            energonStorage -= totalCost; //updates the available energon by subtracting the total cost of production per week
+            randomTrend = generateRandomTrend(randomTrend); //stores the value of the randomly generated number from 1 to 3
+
+            if ((trendDisplayDecision == 'y' || trendDisplayDecision == 'Y') && weeklyEnergonStacks > 0) { //executes if the user inputs y from dev mode (only if the user did not input 0 on day 1)
+                printf("The Trend for this week is: ");
+
+                if (randomTrend == 1)
+                    printf("Scrap Trend\n\n");
+
+                else if (randomTrend == 2)
+                    printf("Nominal Trend\n\n");
+
+                else
+                    printf("Primus Trend\n\n");
+
+                printf("---------------------------------------------------------------------------\n\n");
+            }
+            
+            while (dayNo < 7 && weeklyEnergonStacks > 0) { //loops to execute codes for days 2-7 (only if the user did not input 0 on day 1)
+                dayNo++; //updates the number of day
+                firstDisplay(&weekNo, &dayNo, &energonStorage, &weeklyEnergonStacks); //displays the information for days 2-7
+
+                switch (randomTrend) {
+                    case 1:
+                        scrapTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 1
+                        break;
+                    
+                    case 2:
+                        nominalTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 2
+                        break;
+
+                    case 3:
+                        primusTrend(&randomEnergon, &randomSwindle, &sellStacks, &weeklyEnergonStacks); //executes if randomly generated number for trend is 3
+                }
+                newEnergon = (randomSwindle * 10) * sellStacks; //stores the value of energon gained after selling stacks
+                printf("You earned %d Energon. \n\n", newEnergon);
+
+                printf("---------------------------------------------------------------------------\n\n");
+
+                weeklyEnergonStacks -= sellStacks; //updates the value of available stacks from the stacks sold
+                energonStorage += newEnergon; //updates the value of stored energon by adding the value of energon gained after selling stacks
+
+                if(sellStacks == 0) //executes if the user inputs 0 on days 2-7
+                    zeroCounter++; //updates the value of zeroCounter by 1
+
+                if(zeroCounter == 3 && dayNo < 7) { //executes if zero is inputted three times on days 2-6 (must not execute on day 7)
+                    zeroCounter++; //ensures that zeroCounter does not stay at 3 by adding another one
+                    zeroThreeTimes(&dayNo);
+                }
+            }
+
+            zeroCounter = 0; //resets the counter to 0
+
+            if (weeklyEnergonStacks > 0) //must only execute if there are stacks left after day 7
+                recycledStacks += weeklyEnergonStacks; //updates the number of recycled stacks from the weekly energon stacks
+
+            bonusFeatureConfirmation(&recycledStacks, &dayNo, &sellStacks, &energonStorage, &weekNo);
+        }
     }
     
-    if (weeklyEnergonStacks > 0) { //will only execute after week 10 and makes sure that this won't be printed when to user inputs 0 on week 10 to avoid blank space
+    if (weeklyEnergonStacks > 0 && energonStorage >= 800) { //will only execute after week 10 and makes sure that this won't be printed when to user inputs 0 on week 10 or if energon is below 800  to avoid blank space
         printf("\n\n");
         printf("---------------------------------------------------------------------------\n\n");
     }
@@ -678,7 +680,7 @@ int main() {
     if (energonStorage >= 1000000) //will only execute after week 10
         printf("Congratulations! Soundwave have reached the goal of having 1000000 Energon or higher with a total of %d Energon. \n", energonStorage);
 
-    else 
+    else if (energonStorage < 1000000 && energonStorage >= 800)
         printf("Unfortunately Soundwave have not reached the goal of having 1000000 Energon or higher having only a total of %d Energon. \n", energonStorage);
 
     return 0;
