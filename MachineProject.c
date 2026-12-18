@@ -5,14 +5,14 @@ the functions and their respective algorithms and corresponding code by
 myself. The program was run, tested, and debugged by my own efforts. I 
 further certify that I have not copied in part or whole or otherwise 
 plagiarized the work of other students and/or persons.
-                                          Marcus Timothy V. Ramos, 12313408
+                                                To iu mono Ryōshi, 12313408
 ***************************************************************************/
 
 /*
 Description: This program generates Energon Cubes weekly by setting the production standards on the first day (Sunday) 
 by producing Energon Cubes and then gaining Energon on the next days by using the produced Energon Cubes. The program
 shall continue for 10 weeks and its goal is to have 1000000 Energon by the end. 
-Programmed by: Marcus Timothy V. Ramos, S25A
+Programmed by: To iu mono Ryōshi
 Last modified: Nov. 30, 2024; 8:50PM
 Version: 4.3 (No More Updates)
 Acknowledgements: 
